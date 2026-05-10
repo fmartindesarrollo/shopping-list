@@ -1,0 +1,39 @@
+.titulo-productos {
+  display: flex;
+  font-size: 24px;
+  padding: 0.5em 0em 0em 1em;
+}
+
+.fab-container {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 9999;
+}   
+
+h1 {
+  font-size: 24px;
+}
+h2 {
+  font-size: 18px;
+}
+
+.nombre {
+  margin-right: 16px;
+  display: inline-block;
+  vertical-align: super;
+}
+
+.unidades {
+  background-color: red;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50px;
+  line-height: 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-block;
+  vertical-align: super;
+}

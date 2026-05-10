@@ -1,0 +1,42 @@
+
+<div class="noHayListaSeleccionada" *ngIf="noHayListaSeleccionada">
+  <h1>No hay lista seleccionada</h1>
+  <h2>Haz click en el botón <strong>Añadir producto</strong> para añadir un nuevo producto</h2>
+</div>
+
+<div class="listaProductos" *ngIf="!noHayListaSeleccionada">
+  <span class="titulo-productos">Productos</span>
+  <mat-selection-list *ngIf="productos?.length">
+    <mat-list-option
+      [selected]="producto.marcado"
+      *ngFor="let producto of productos"
+      [value]="producto.id"
+      (click)="onSelect(producto)"
+    >
+    <button mat-icon-button [mat-menu-trigger-for]="menu" aria-label="Menu de opciones" (click)="$event.stopPropagation()">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="abrirEditarProducto()">
+        <mat-icon>edit</mat-icon>
+        <span>Editar producto</span>
+      </button>
+      <button mat-menu-item (click)="abrirEliminarProducto()">
+        <mat-icon>delete</mat-icon>
+        <span>Eliminar producto</span>
+      </button>
+    </mat-menu>
+
+    <span class="nombre">{{ producto.nombre }}</span>
+    <span class="unidades">{{producto.unidades }}</span>
+    </mat-list-option>
+  </mat-selection-list>
+</div>
+
+<div class="fab-container">
+  <button mat-fab extended (click)="abrirDialogoNuevoProducto()">
+    <mat-icon>inventory_2</mat-icon>
+    Añadir producto
+  </button>
+</div>

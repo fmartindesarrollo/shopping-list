@@ -1,0 +1,17 @@
+.nombre-lista {
+    margin-right: 16px;
+    display: inline-block;
+    vertical-align: super;
+}
+
+.listItem {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.router-link-active{
+    background-color: #f0f0f0;
+    border-radius: 5px;
+}

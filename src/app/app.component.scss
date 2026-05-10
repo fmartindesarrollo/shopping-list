@@ -4,6 +4,10 @@
   
   .sidenav {
     width: 200px;
+    background-color: #e7e4e4;
+    padding: 0.5em;
+    margin: 0.5em 0 0.5em 0;
+    border-radius: 5px;
   }
   
   .sidenav .mat-toolbar {
@@ -15,4 +19,9 @@
     top: 0;
     z-index: 1;
     background-color: deepskyblue;
+  }
+
+  .app-container {
+    padding: 0.25em;
+    height: 92%;
   }

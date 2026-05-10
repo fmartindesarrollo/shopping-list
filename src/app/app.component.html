@@ -1,35 +1,37 @@
-<mat-toolbar color="primary">
-  @if (isHandset$ | async) {
-  <button
-    type="button"
-    aria-label="Toggle sidenav"
-    mat-icon-button
-    (click)="drawer.toggle()"
-  >
-    <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
-  </button>
-  }
-  <span>List of pocket</span>
-  <span class="spacer"></span>
-  <button mat-icon-button aria-label="Logout" (click)="doLogout()">
-    <mat-icon>logout</mat-icon>
-  </button>
-</mat-toolbar>
-<mat-sidenav-container class="sidenav-container">
-  <mat-sidenav
-    #drawer
-    class="sidenav"
-    [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
-    [mode]="(isHandset$ | async) ? 'over' : 'side'"
-    [opened]="(isHandset$ | async) === false"
-  >
-    <mat-toolbar>Menu</mat-toolbar>
-    <app-listas-compra></app-listas-compra>
-    <button mat-button (click)="abrirDialogoNuevaLista()" class="w-100">
-      <mat-icon>add_circle_outline</mat-icon> Nueva lista
+<div class="app-container">
+  <mat-toolbar color="primary">
+    @if (isHandset$ | async) {
+    <button
+      type="button"
+      aria-label="Toggle sidenav"
+      mat-icon-button
+      (click)="drawer.toggle()"
+    >
+      <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
     </button>
-  </mat-sidenav>
-  <mat-sidenav-content>
-    <!-- Add Content Here -->
-  </mat-sidenav-content>
-</mat-sidenav-container>
+    }
+    <span>Lista de bolsillo</span>
+    <span class="spacer"></span>
+    <button mat-icon-button aria-label="Logout" (click)="doLogout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav
+      #drawer
+      class="sidenav"
+      [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+      [mode]="(isHandset$ | async) ? 'over' : 'side'"
+      [opened]="(isHandset$ | async) === false"
+    >
+      <mat-toolbar>Menu</mat-toolbar>
+      <app-listas-compra></app-listas-compra>
+      <button mat-button (click)="abrirDialogoNuevaLista()">
+        <mat-icon>add_circle_outline</mat-icon> Nueva lista
+      </button>
+    </mat-sidenav>
+    <mat-sidenav-content>
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

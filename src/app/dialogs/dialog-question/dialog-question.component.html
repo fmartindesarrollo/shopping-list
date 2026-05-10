@@ -1,0 +1,14 @@
+<h4 mat-dialog-title>
+    <mat-icon class="custom-icon-warning">question_mark</mat-icon>
+    <!--{{ titulo }}--> <span style="width:80%; text-align: center;">Eliminar</span>
+    <button mat-icon-button mat-dialog-close class="close-button" aria-label="Close" style="align-items: end;">
+        <mat-icon>close</mat-icon>
+    </button>
+</h4>
+<div mat-dialog-content>
+    <p><!--{{ cuerpo }}-->¿Desea eliminar esta lista de compra?</p>
+</div>
+<div mat-dialog-actions>
+    <button mat-raised-button (click)="clickCancelar()">Cancelar</button>
+    <button mat-raised-button [mat-dialog-close]="true">Aceptar</button>
+</div>

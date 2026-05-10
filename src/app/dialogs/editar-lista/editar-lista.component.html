@@ -1,0 +1,22 @@
+<h1 mat-dialog-title>
+  Editar lista de la compra
+  <h1>
+    <div mat-dialog-content>
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Nombre: </mat-label>
+        <input
+          matInput
+          type="text"
+          [(ngModel)]="nombreLista"
+          placeholder="Nombre de la lista"
+          required
+          maxlength="9px"
+        />
+      </mat-form-field>
+    </div>
+    <div mat-dialog-actions>
+      <button mat-raised-button (click)="clickCancelar()">Cancelar</button>
+      <button mat-raised-button [mat-dialog-close]="nombreLista">Actualizar</button>
+    </div>
+  </h1>
+</h1>

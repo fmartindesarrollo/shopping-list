@@ -1,3 +1,29 @@
 <mat-nav-list>
-  <a mat-list-item href="#" *ngFor="let lista of (listasCompra$ | async)">{{lista.nombre}}</a>
+  <mat-list-item
+    [routerLink]="['/lista-compra', lista.id]"
+    routerLinkActive="router-link-active"
+    *ngFor="let lista of listasCompra$ | async"
+  >
+    <div class="listItem">
+      <span class="nombre-lista">{{ lista.nombre }}</span>
+      <button
+        mat-icon-button
+        [mat-menu-trigger-for]="menu"
+        (click)="$event.stopPropagation()"
+      >
+        <mat-icon>more_vert</mat-icon>
+      </button>
+
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="abrirEditarListaCompra(lista)">
+          <mat-icon>edit</mat-icon>
+          <span>Editar lista</span>
+        </button>
+        <button mat-menu-item (click)="abrirEliminarListaCompra(lista.id)">
+          <mat-icon>delete</mat-icon>
+          <span>Eliminar lista</span>
+        </button>
+      </mat-menu>
+    </div>
+  </mat-list-item>
 </mat-nav-list>

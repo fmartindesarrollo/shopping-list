@@ -1,0 +1,27 @@
+<h1 mat-dialog-title>Añadir producto a lista</h1>
+<div mat-dialog-content>
+  <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Nombre del producto: </mat-label>
+    <input
+      matInput
+      type="text"
+      [(ngModel)]="datosProducto.nombre"
+      placeholder="Nombre del producto"
+      required
+    />
+  </mat-form-field>
+  <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Unidades del producto: </mat-label>
+    <input
+      matInput
+      type="number"
+      [(ngModel)]="datosProducto.unidades"
+      placeholder="Unidades del producto"
+      required
+    />
+  </mat-form-field>
+</div>
+<div mat-dialog-actions>
+  <button mat-raised-button (click)="clickCancelar()">Cancelar</button>
+  <button mat-raised-button [mat-dialog-close]="datosProducto">Añadir</button>
+</div>

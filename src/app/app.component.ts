@@ -11,6 +11,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
 import { ListasCompraComponent } from './components/listas-compra/listas-compra.component';
+import { ListasCompraService } from './services/listas-compra.service';
+import { MatDialog } from '@angular/material/dialog';
+import { NuevaListaComponent } from './dialogs/nueva-lista/nueva-lista.component';
+import { ListaCompra } from './models/lista-compra';
 
 @Component({
   selector: 'app-root',
@@ -23,13 +27,19 @@ import { ListasCompraComponent } from './components/listas-compra/listas-compra.
     MatListModule,
     MatIconModule,
     AsyncPipe,
-    ListasCompraComponent
+    ListasCompraComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
   private breakpointObserver = inject(BreakpointObserver);
+
+  constructor(
+    private dialog: MatDialog,
+    private listasCompraService: ListasCompraService
+  ) {}
+
   isHandset$: Observable<boolean> = this.breakpointObserver
     .observe(Breakpoints.Handset)
     .pipe(
@@ -40,7 +50,19 @@ export class AppComponent {
   doLogout() {
     throw new Error('Method not implemented.');
   }
+
   abrirDialogoNuevaLista() {
-    throw new Error('Method not implemented.');
+    const dialog = this.dialog.open(NuevaListaComponent);
+    dialog.afterClosed().subscribe({
+      next: async (nombreLista: string) => {
+        if (nombreLista && nombreLista.length > 0) {
+          const listaCompra: ListaCompra = {
+            nombre: nombreLista,
+            productos: [],
+          };
+          await this.listasCompraService.createListaCompra(listaCompra);
+        }
+      },
+    });
   }
 }
